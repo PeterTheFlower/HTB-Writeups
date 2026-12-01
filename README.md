@@ -12,13 +12,13 @@ Each report is structured as a professional engagement deliverable featuring **E
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **8** | **5** | **3** | **4** | **4** | **0** |
+| **9** | **5** | **4** | **4** | **4** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (5)
-- [🪟 Windows Machines](#-windows) (3)
+- [🪟 Windows Machines](#-windows) (4)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -47,7 +47,7 @@ Each report is structured as a professional engagement deliverable featuring **E
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (3)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (4)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -55,6 +55,7 @@ Each report is structured as a professional engagement deliverable featuring **E
 | **[Driver](machines/windows/driver)** | `Easy` 🟢 | Web Default Creds ➔ Forced NTLM Coercion (SCF File Drop) ➔ Hashcat NetNTLMv2 Cracking ➔ LPE via Ricoh Driver Vulnerability | Responder, WinRM, CVE-2019-19363 | [📄 Read](machines/windows/driver) |
 | **[Puppy](machines/windows/puppy)** | `Medium` 🟡 | AD ACL Abuse (`GenericWrite`/`GenericAll`) ➔ KeePass Database Memory/File Cracking ➔ Targeted Kerberoasting ➔ DPAPI Decryption | BloodHound, bloodyAD, KeePassXC, DPAPI | [📄 Read](machines/windows/puppy) |
 | **[Administrator](machines/windows/administrator)** | `Medium` 🟡 | Active Directory Chained `ForceChangePassword` ➔ FTP Cleartext Cred Leak ➔ Password Safe Cracking ➔ Targeted Kerberoasting ➔ DCSync | BloodHound, Password Safe, DCSync, Impacket | [📄 Read](machines/windows/administrator) |
+| **[Blackfield](machines/windows/blackfield)** | `Hard` 🔴 | Guest SMB Session ➔ RID Brute ➔ AS-REP Roasting ➔ `ForceChangePassword` ➔ Forensic Share LSASS Dump ➔ `SeBackupPrivilege` ➔ NTDS.dit via `wbadmin` ➔ Pass-the-Hash | BloodHound, pypykatz, Impacket secretsdump, wbadmin | [📄 Read](machines/windows/blackfield/blackfield-writeup.md) |
 
 </details>
 
@@ -67,10 +68,12 @@ Quickly locate writeups by specific offensive techniques and attack families:
 <details>
 <summary><b>Active Directory & Windows Exploitation</b></summary>
 
-- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator)
+- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield)
 - **Kerberoasting (Targeted)**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator)
+- **AS-REP Roasting**: [Blackfield](machines/windows/blackfield) *(no pre-auth on `support`)*
 - **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver)
 - **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator)
+- **NTDS.dit Extraction (`SeBackupPrivilege`)**: [Blackfield](machines/windows/blackfield) *(wbadmin + offline secretsdump)*
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy)
 
 </details>
@@ -108,8 +111,10 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Chat Intelligence & Credential Leaks**: [Shoppy](machines/linux/shoppy) *(Disclosing SSH credentials in Mattermost)*
 - **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy)
 - **Password Safe Cracking**: [Administrator](machines/windows/administrator)
+- **LSASS Memory Dump Extraction**: [Blackfield](machines/windows/blackfield) *(pypykatz on `lsass.DMP`)*
 - **GPG / Passpie Key Recovery**: [MetaTwo](machines/linux/metatwo)
 - **NetNTLMv2 Hash Cracking**: [Driver](machines/windows/driver)
+- **AS-REP Hash Cracking**: [Blackfield](machines/windows/blackfield) *(Hashcat mode 18200)*
 
 </details>
 
