@@ -12,13 +12,13 @@ Each report is structured as a professional engagement deliverable featuring **E
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **9** | **5** | **4** | **4** | **4** | **1** |
+| **11** | **5** | **6** | **6** | **5** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (5)
-- [🪟 Windows Machines](#-windows) (4)
+- [🪟 Windows Machines](#-windows) (6)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -47,7 +47,7 @@ Each report is structured as a professional engagement deliverable featuring **E
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (4)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (6)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -56,6 +56,8 @@ Each report is structured as a professional engagement deliverable featuring **E
 | **[Puppy](machines/windows/puppy)** | `Medium` 🟡 | AD ACL Abuse (`GenericWrite`/`GenericAll`) ➔ KeePass Database Memory/File Cracking ➔ Targeted Kerberoasting ➔ DPAPI Decryption | BloodHound, bloodyAD, KeePassXC, DPAPI | [📄 Read](machines/windows/puppy) |
 | **[Administrator](machines/windows/administrator)** | `Medium` 🟡 | Active Directory Chained `ForceChangePassword` ➔ FTP Cleartext Cred Leak ➔ Password Safe Cracking ➔ Targeted Kerberoasting ➔ DCSync | BloodHound, Password Safe, DCSync, Impacket | [📄 Read](machines/windows/administrator) |
 | **[Blackfield](machines/windows/blackfield)** | `Hard` 🔴 | Guest SMB Session ➔ RID Brute ➔ AS-REP Roasting ➔ `ForceChangePassword` ➔ Forensic Share LSASS Dump ➔ `SeBackupPrivilege` ➔ NTDS.dit via `wbadmin` ➔ Pass-the-Hash | BloodHound, pypykatz, Impacket secretsdump, wbadmin | [📄 Read](machines/windows/blackfield/blackfield-writeup.md) |
+| **[Fluffy](machines/windows/fluffy)** | `Easy` 🟢 | Guest SMB ➔ RID Brute ➔ Writable IT Share ➔ CVE-2025-24071 NTLM Coercion ➔ NetNTLMv2 Cracking ➔ `GenericAll` Group Nesting ➔ Shadow Credentials ➔ ADCS ESC16 UPN Spoofing ➔ Pass-the-Hash | BloodHound, Responder, Certipy, bloodyAD, Impacket | [📄 Read](machines/windows/fluffy) |
+| **[Jeeves](machines/windows/jeeves)** | `Medium` 🟡 | IIS/Jetty Enumeration ➔ Jenkins Groovy Console RCE ➔ KeePass Database Cracking ➔ Admin NTLM Hash ➔ PsExec Pass-the-Hash ➔ Alternate Data Stream Extraction | ffuf, Jenkins, keepass2john, John, Impacket psexec | [📄 Read](machines/windows/jeeves) |
 
 </details>
 
@@ -68,13 +70,16 @@ Quickly locate writeups by specific offensive techniques and attack families:
 <details>
 <summary><b>Active Directory & Windows Exploitation</b></summary>
 
-- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield)
+- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield), [Fluffy](machines/windows/fluffy) *(`GenericAll` group nesting)*
 - **Kerberoasting (Targeted)**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator)
 - **AS-REP Roasting**: [Blackfield](machines/windows/blackfield) *(no pre-auth on `support`)*
-- **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver)
+- **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver), [Fluffy](machines/windows/fluffy) *(CVE-2025-24071 `.library-ms` coercion)*
 - **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator)
 - **NTDS.dit Extraction (`SeBackupPrivilege`)**: [Blackfield](machines/windows/blackfield) *(wbadmin + offline secretsdump)*
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy)
+- **Shadow Credentials**: [Fluffy](machines/windows/fluffy) *(`msDS-KeyCredentialLink` abuse)*
+- **ADCS Abuse (ESC16)**: [Fluffy](machines/windows/fluffy) *(UPN spoofing + missing security extension)*
+- **Pass-the-Hash**: [Fluffy](machines/windows/fluffy), [Jeeves](machines/windows/jeeves) *(PsExec)*
 
 </details>
 
@@ -87,6 +92,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Local File Inclusion (LFI) & Path Traversal**: [Agile](machines/linux/agile) *(CSV export parameter `fn` traversal)*, [Trick](machines/linux/trick) *(Nested `....//` filter bypass)*, [Union](machines/linux/union) *(via MySQL `LOAD_FILE()`)*
 - **XML External Entity (XXE)**: [MetaTwo](machines/linux/metatwo) *(WAV audio metadata XXE)*
 - **Command Injection (RCE)**: [Union](machines/linux/union) *(HTTP `X-Forwarded-For` injection)*
+- **Jenkins Groovy Console RCE**: [Jeeves](machines/windows/jeeves) *(unauthenticated `/script` execution)*
 
 </details>
 
@@ -109,8 +115,9 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Database & Application Vault Extraction**: [Agile](machines/linux/agile) *(MySQL `superpass` database & Chrome session vault dumping)*
 - **MD5 Hash Cracking**: [Shoppy](machines/linux/shoppy) *(Hashcat mode 0 on MongoDB exfiltrated user hash)*
 - **Chat Intelligence & Credential Leaks**: [Shoppy](machines/linux/shoppy) *(Disclosing SSH credentials in Mattermost)*
-- **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy)
+- **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy), [Jeeves](machines/windows/jeeves)
 - **Password Safe Cracking**: [Administrator](machines/windows/administrator)
+- **Alternate Data Stream (ADS) Extraction**: [Jeeves](machines/windows/jeeves) *(`dir /R` + `Get-Content -Stream`)*
 - **LSASS Memory Dump Extraction**: [Blackfield](machines/windows/blackfield) *(pypykatz on `lsass.DMP`)*
 - **GPG / Passpie Key Recovery**: [MetaTwo](machines/linux/metatwo)
 - **NetNTLMv2 Hash Cracking**: [Driver](machines/windows/driver)
