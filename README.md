@@ -2,6 +2,8 @@
 
 A curated collection of production-grade penetration testing writeups and vulnerability reports from completed Hack The Box machines.
 
+My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-cd8b2bdf4b83?utm_medium=copy_url
+
 Each report is structured as a professional engagement deliverable featuring **Executive & Technical Summaries**, **Theoretical Vulnerability Mechanics**, **Step-by-Step Proof-of-Concepts**, **Dead-End Analysis**, **MITRE ATT&CK Mapping**, and **Actionable Remediation Guidelines**.
 
 ---
