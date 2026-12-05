@@ -12,13 +12,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **12** | **6** | **6** | **7** | **5** | **1** |
+| **13** | **6** | **7** | **7** | **6** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (6)
-- [🪟 Windows Machines](#-windows) (6)
+- [🪟 Windows Machines](#-windows) (7)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -48,7 +48,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (6)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (7)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -59,6 +59,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 | **[Blackfield](machines/windows/blackfield)** | `Hard` 🔴 | Guest SMB Session ➔ RID Brute ➔ AS-REP Roasting ➔ `ForceChangePassword` ➔ Forensic Share LSASS Dump ➔ `SeBackupPrivilege` ➔ NTDS.dit via `wbadmin` ➔ Pass-the-Hash | BloodHound, pypykatz, Impacket secretsdump, wbadmin | [📄 Read](machines/windows/blackfield/blackfield-writeup.md) |
 | **[Fluffy](machines/windows/fluffy)** | `Easy` 🟢 | Guest SMB ➔ RID Brute ➔ Writable IT Share ➔ CVE-2025-24071 NTLM Coercion ➔ NetNTLMv2 Cracking ➔ `GenericAll` Group Nesting ➔ Shadow Credentials ➔ ADCS ESC16 UPN Spoofing ➔ Pass-the-Hash | BloodHound, Responder, Certipy, bloodyAD, Impacket | [📄 Read](machines/windows/fluffy) |
 | **[Jeeves](machines/windows/jeeves)** | `Medium` 🟡 | IIS/Jetty Enumeration ➔ Jenkins Groovy Console RCE ➔ KeePass Database Cracking ➔ Admin NTLM Hash ➔ PsExec Pass-the-Hash ➔ Alternate Data Stream Extraction | ffuf, Jenkins, keepass2john, John, Impacket psexec | [📄 Read](machines/windows/jeeves) |
+| **[Pov](machines/windows/pov)** | `Medium` 🟡 | IIS `web.config` File Read ➔ MachineKey Leak ➔ `__VIEWSTATE` Deserialization RCE (ysoserial.net) ➔ DPAPI `PSCredential` Decryption ➔ RunasCs Pivot ➔ `SeDebugPrivilege` ➔ Mimikatz ➔ `vmtoolsd.exe` Migration to SYSTEM | IIS, ASP.NET ViewState, ysoserial.net, DPAPI, RunasCs, Mimikatz, SeDebugPrivilege | [📄 Read](machines/windows/pov) |
 
 </details>
 
@@ -77,10 +78,11 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver), [Fluffy](machines/windows/fluffy) *(CVE-2025-24071 `.library-ms` coercion)*
 - **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator)
 - **NTDS.dit Extraction (`SeBackupPrivilege`)**: [Blackfield](machines/windows/blackfield) *(wbadmin + offline secretsdump)*
-- **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy)
+- **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy), [Pov](machines/windows/pov) *(`PSCredential` `Import-Clixml` in-context)*
 - **Shadow Credentials**: [Fluffy](machines/windows/fluffy) *(`msDS-KeyCredentialLink` abuse)*
 - **ADCS Abuse (ESC16)**: [Fluffy](machines/windows/fluffy) *(UPN spoofing + missing security extension)*
 - **Pass-the-Hash**: [Fluffy](machines/windows/fluffy), [Jeeves](machines/windows/jeeves) *(PsExec)*
+- **`SeDebugPrivilege` → SYSTEM (Token Theft / Migration)**: [Pov](machines/windows/pov) *(Mimikatz + Meterpreter migration into `vmtoolsd.exe`)*
 
 </details>
 
@@ -94,6 +96,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **XML External Entity (XXE)**: [MetaTwo](machines/linux/metatwo) *(WAV audio metadata XXE)*
 - **Command Injection (RCE)**: [Union](machines/linux/union) *(HTTP `X-Forwarded-For` injection)*, [Postman](machines/linux/Postman) *(Webmin Package Updates `u` parameter, CVE-2019-12840)*
 - **Jenkins Groovy Console RCE**: [Jeeves](machines/windows/jeeves) *(unauthenticated `/script` execution)*
+- **ASP.NET ViewState Deserialization**: [Pov](machines/windows/pov) *(`machineKey` leak + `ysoserial.net` `TextFormattingRunProperties`)*
 
 </details>
 
