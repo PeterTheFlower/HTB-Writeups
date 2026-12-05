@@ -4,8 +4,6 @@ A curated collection of production-grade penetration testing writeups and vulner
 
 My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-cd8b2bdf4b83?utm_medium=copy_url
 
-Each report is structured as a professional engagement deliverable featuring **Executive & Technical Summaries**, **Theoretical Vulnerability Mechanics**, **Step-by-Step Proof-of-Concepts**, **Dead-End Analysis**, **MITRE ATT&CK Mapping**, and **Actionable Remediation Guidelines**.
-
 ---
 
 ## 📊 Overview & Metrics
@@ -14,12 +12,12 @@ Each report is structured as a professional engagement deliverable featuring **E
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **11** | **5** | **6** | **6** | **5** | **1** |
+| **12** | **6** | **6** | **7** | **5** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
-- [🐧 Linux Machines](#-linux) (5)
+- [🐧 Linux Machines](#-linux) (6)
 - [🪟 Windows Machines](#-windows) (6)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
@@ -31,7 +29,7 @@ Each report is structured as a professional engagement deliverable featuring **E
 ### 🐧 Linux
 
 <details open>
-<summary><b>Click to expand / collapse Linux machines (5)</b></summary>
+<summary><b>Click to expand / collapse Linux machines (6)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -41,6 +39,7 @@ Each report is structured as a professional engagement deliverable featuring **E
 | **[Shoppy](machines/linux/shoppy)** | `Easy` 🟢 | NoSQL Injection (Auth Bypass & Blind Exfil) ➔ MD5 Cracking ➔ Targeted VHost Fuzzing ➔ Chat Credential Leak ➔ C++ Reversing ➔ Docker Group Abuse | Node.js, MongoDB, NoSQLi, Mattermost, Ghidra, Docker LPE | [📄 Read](machines/linux/shoppy) |
 | **[Union](machines/linux/union)** | `Medium` 🟡 | In-band UNION SQLi (WAF Bypass) ➔ MySQL `FILE` Priv LFI ➔ Credential Reuse ➔ `X-Forwarded-For` Command Injection ➔ Sudo NOPASSWD | MySQL `LOAD_FILE()`, `iptables` RCE, `sudo ALL` | [📄 Read](machines/linux/union) |
 | **[MetaTwo](machines/linux/metatwo)** | `Easy` 🟢 | BookingPress SQLi ➔ Media Metadata XXE ➔ ProFTPD Credential Leak ➔ Passpie GPG Cracking | WordPress, CVE-2022-0739, CVE-2021-29447, Passpie | [📄 Read](machines/linux/metatwo) |
+| **[Postman](machines/linux/Postman)** | `Easy` 🟢 | Unauthenticated Redis `CONFIG SET` SSH Key Injection ➔ Encrypted SSH Key Cracking ➔ Credential Reuse (`su`) ➔ Webmin Authenticated RCE (CVE-2019-12840) | Redis, ssh2john, John, Webmin, CVE-2019-12840 | [📄 Read](machines/linux/Postman) |
 
 </details>
 
@@ -93,7 +92,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **SQL Injection**: [Trick](machines/linux/trick) *(Auth Bypass & SQLMap file-read)*, [Union](machines/linux/union) *(Union-based WAF bypass)*, [MetaTwo](machines/linux/metatwo) *(BookingPress plugin CVE)*
 - **Local File Inclusion (LFI) & Path Traversal**: [Agile](machines/linux/agile) *(CSV export parameter `fn` traversal)*, [Trick](machines/linux/trick) *(Nested `....//` filter bypass)*, [Union](machines/linux/union) *(via MySQL `LOAD_FILE()`)*
 - **XML External Entity (XXE)**: [MetaTwo](machines/linux/metatwo) *(WAV audio metadata XXE)*
-- **Command Injection (RCE)**: [Union](machines/linux/union) *(HTTP `X-Forwarded-For` injection)*
+- **Command Injection (RCE)**: [Union](machines/linux/union) *(HTTP `X-Forwarded-For` injection)*, [Postman](machines/linux/Postman) *(Webmin Package Updates `u` parameter, CVE-2019-12840)*
 - **Jenkins Groovy Console RCE**: [Jeeves](machines/windows/jeeves) *(unauthenticated `/script` execution)*
 
 </details>
@@ -108,6 +107,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Binary Reverse Engineering & Sudo**: [Shoppy](machines/linux/shoppy) *(Ghidra decompilation of C++ password manager)*
 - **Service / Daemon Config Hijacking**: [Trick](machines/linux/trick) *(Fail2Ban `action.d` writable directory + sudo restart)*
 - **Network / DNS Misconfigurations**: [Trick](machines/linux/trick) *(DNS AXFR zone transfer on ISC BIND)*
+- **Unauthenticated Redis / SSH Key Injection**: [Postman](machines/linux/Postman) *(`CONFIG SET dir` + `dbfilename` → `authorized_keys`)*
 
 </details>
 
@@ -122,6 +122,8 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Alternate Data Stream (ADS) Extraction**: [Jeeves](machines/windows/jeeves) *(`dir /R` + `Get-Content -Stream`)*
 - **LSASS Memory Dump Extraction**: [Blackfield](machines/windows/blackfield) *(pypykatz on `lsass.DMP`)*
 - **GPG / Passpie Key Recovery**: [MetaTwo](machines/linux/metatwo)
+- **SSH Private Key Cracking**: [Postman](machines/linux/Postman) *(`ssh2john` + John on `/opt/id_rsa.bak`)*
+- **Credential Reuse**: [Postman](machines/linux/Postman) *(key passphrase reused as `su` password)*
 - **NetNTLMv2 Hash Cracking**: [Driver](machines/windows/driver)
 - **AS-REP Hash Cracking**: [Blackfield](machines/windows/blackfield) *(Hashcat mode 18200)*
 
