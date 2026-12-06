@@ -12,13 +12,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **13** | **6** | **7** | **7** | **6** | **1** |
+| **14** | **6** | **8** | **7** | **7** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (6)
-- [🪟 Windows Machines](#-windows) (7)
+- [🪟 Windows Machines](#-windows) (8)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -48,7 +48,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (7)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (8)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -60,6 +60,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 | **[Fluffy](machines/windows/fluffy)** | `Easy` 🟢 | Guest SMB ➔ RID Brute ➔ Writable IT Share ➔ CVE-2025-24071 NTLM Coercion ➔ NetNTLMv2 Cracking ➔ `GenericAll` Group Nesting ➔ Shadow Credentials ➔ ADCS ESC16 UPN Spoofing ➔ Pass-the-Hash | BloodHound, Responder, Certipy, bloodyAD, Impacket | [📄 Read](machines/windows/fluffy) |
 | **[Jeeves](machines/windows/jeeves)** | `Medium` 🟡 | IIS/Jetty Enumeration ➔ Jenkins Groovy Console RCE ➔ KeePass Database Cracking ➔ Admin NTLM Hash ➔ PsExec Pass-the-Hash ➔ Alternate Data Stream Extraction | ffuf, Jenkins, keepass2john, John, Impacket psexec | [📄 Read](machines/windows/jeeves) |
 | **[Pov](machines/windows/pov)** | `Medium` 🟡 | IIS `web.config` File Read ➔ MachineKey Leak ➔ `__VIEWSTATE` Deserialization RCE (ysoserial.net) ➔ DPAPI `PSCredential` Decryption ➔ RunasCs Pivot ➔ `SeDebugPrivilege` ➔ Mimikatz ➔ `vmtoolsd.exe` Migration to SYSTEM | IIS, ASP.NET ViewState, ysoserial.net, DPAPI, RunasCs, Mimikatz, SeDebugPrivilege | [📄 Read](machines/windows/pov) |
+| **[Media](machines/windows/media)** | `Medium` 🟡 | Malicious `.m3u` Playlist ➔ Windows Media Player NetNTLMv2 Coercion ➔ Responder + Hashcat ➔ SSH Foothold ➔ Predictable MD5 Upload Folder ➔ `mklink /J` Junction into Apache Webroot ➔ PHP Webshell as LOCAL SERVICE ➔ `SeTcbPrivilege` Abuse (TcbElevation) ➔ Local Admin | XAMPP, Windows Media Player, Responder, Hashcat, Junction, PHP Webshell, SeTcbPrivilege, TcbElevation | [📄 Read](machines/windows/media) |
 
 </details>
 
@@ -75,7 +76,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield), [Fluffy](machines/windows/fluffy) *(`GenericAll` group nesting)*
 - **Kerberoasting (Targeted)**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator)
 - **AS-REP Roasting**: [Blackfield](machines/windows/blackfield) *(no pre-auth on `support`)*
-- **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver), [Fluffy](machines/windows/fluffy) *(CVE-2025-24071 `.library-ms` coercion)*
+- **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver), [Fluffy](machines/windows/fluffy) *(CVE-2025-24071 `.library-ms` coercion)*, [Media](machines/windows/media) *(`.m3u` Windows Media Player SMB coercion)*
 - **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator)
 - **NTDS.dit Extraction (`SeBackupPrivilege`)**: [Blackfield](machines/windows/blackfield) *(wbadmin + offline secretsdump)*
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy), [Pov](machines/windows/pov) *(`PSCredential` `Import-Clixml` in-context)*
@@ -83,6 +84,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **ADCS Abuse (ESC16)**: [Fluffy](machines/windows/fluffy) *(UPN spoofing + missing security extension)*
 - **Pass-the-Hash**: [Fluffy](machines/windows/fluffy), [Jeeves](machines/windows/jeeves) *(PsExec)*
 - **`SeDebugPrivilege` → SYSTEM (Token Theft / Migration)**: [Pov](machines/windows/pov) *(Mimikatz + Meterpreter migration into `vmtoolsd.exe`)*
+- **`SeTcbPrivilege` Abuse (`TcbElevation`)**: [Media](machines/windows/media) *(LOCAL SERVICE token forgery → local Administrators)*
 
 </details>
 
@@ -97,6 +99,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Command Injection (RCE)**: [Union](machines/linux/union) *(HTTP `X-Forwarded-For` injection)*, [Postman](machines/linux/Postman) *(Webmin Package Updates `u` parameter, CVE-2019-12840)*
 - **Jenkins Groovy Console RCE**: [Jeeves](machines/windows/jeeves) *(unauthenticated `/script` execution)*
 - **ASP.NET ViewState Deserialization**: [Pov](machines/windows/pov) *(`machineKey` leak + `ysoserial.net` `TextFormattingRunProperties`)*
+- **Unrestricted File Upload & Path/Directory Abuse**: [Media](machines/windows/media) *(predictable MD5 upload dir → `mklink /J` junction into webroot)*
 
 </details>
 
@@ -127,7 +130,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **GPG / Passpie Key Recovery**: [MetaTwo](machines/linux/metatwo)
 - **SSH Private Key Cracking**: [Postman](machines/linux/Postman) *(`ssh2john` + John on `/opt/id_rsa.bak`)*
 - **Credential Reuse**: [Postman](machines/linux/Postman) *(key passphrase reused as `su` password)*
-- **NetNTLMv2 Hash Cracking**: [Driver](machines/windows/driver)
+- **NetNTLMv2 Hash Cracking**: [Driver](machines/windows/driver), [Media](machines/windows/media) *(`.m3u` coercion + Hashcat mode 5600)*
 - **AS-REP Hash Cracking**: [Blackfield](machines/windows/blackfield) *(Hashcat mode 18200)*
 
 </details>
