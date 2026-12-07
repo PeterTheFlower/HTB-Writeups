@@ -12,13 +12,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **14** | **6** | **8** | **7** | **7** | **1** |
+| **15** | **6** | **9** | **7** | **8** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (6)
-- [🪟 Windows Machines](#-windows) (8)
+- [🪟 Windows Machines](#-windows) (9)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -48,7 +48,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (8)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (9)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -61,6 +61,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 | **[Jeeves](machines/windows/jeeves)** | `Medium` 🟡 | IIS/Jetty Enumeration ➔ Jenkins Groovy Console RCE ➔ KeePass Database Cracking ➔ Admin NTLM Hash ➔ PsExec Pass-the-Hash ➔ Alternate Data Stream Extraction | ffuf, Jenkins, keepass2john, John, Impacket psexec | [📄 Read](machines/windows/jeeves) |
 | **[Pov](machines/windows/pov)** | `Medium` 🟡 | IIS `web.config` File Read ➔ MachineKey Leak ➔ `__VIEWSTATE` Deserialization RCE (ysoserial.net) ➔ DPAPI `PSCredential` Decryption ➔ RunasCs Pivot ➔ `SeDebugPrivilege` ➔ Mimikatz ➔ `vmtoolsd.exe` Migration to SYSTEM | IIS, ASP.NET ViewState, ysoserial.net, DPAPI, RunasCs, Mimikatz, SeDebugPrivilege | [📄 Read](machines/windows/pov) |
 | **[Media](machines/windows/media)** | `Medium` 🟡 | Malicious `.m3u` Playlist ➔ Windows Media Player NetNTLMv2 Coercion ➔ Responder + Hashcat ➔ SSH Foothold ➔ Predictable MD5 Upload Folder ➔ `mklink /J` Junction into Apache Webroot ➔ PHP Webshell as LOCAL SERVICE ➔ `SeTcbPrivilege` Abuse (TcbElevation) ➔ Local Admin | XAMPP, Windows Media Player, Responder, Hashcat, Junction, PHP Webshell, SeTcbPrivilege, TcbElevation | [📄 Read](machines/windows/media) |
+| **[VulnCicada](machines/windows/vulncicada)** | `Medium` 🟡 | NFS `/profiles` Export ➔ Sticky-Note Credential Leak ➔ Kerberos-only Auth (NTLM Disabled) ➔ BloodHound ➔ ADCS ESC8 (Web Enrollment over HTTP) ➔ CTI DNS Record + Kerberos Relay ➔ PetitPotam Coercion (`coerce_plus`) ➔ Certipy PKINIT ➔ DCSync | NFS, Kerberos, Certipy, ESC8, Kerberos Relay, bloodyAD, PetitPotam, DCSync | [📄 Read](machines/windows/vulncicada) |
 
 </details>
 
@@ -82,6 +83,8 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy), [Pov](machines/windows/pov) *(`PSCredential` `Import-Clixml` in-context)*
 - **Shadow Credentials**: [Fluffy](machines/windows/fluffy) *(`msDS-KeyCredentialLink` abuse)*
 - **ADCS Abuse (ESC16)**: [Fluffy](machines/windows/fluffy) *(UPN spoofing + missing security extension)*
+- **ADCS Abuse (ESC8 + Kerberos Relay)**: [VulnCicada](machines/windows/vulncicada) *(web enrollment over HTTP, CTI DNS record, NTLM-disabled Kerberos relay, PetitPotam coercion)*
+- **DCSync via DC Machine Account**: [VulnCicada](machines/windows/vulncicada) *(PKINIT → `DC-JPQ225$` TGT/NT hash → DRSUAPI)*
 - **Pass-the-Hash**: [Fluffy](machines/windows/fluffy), [Jeeves](machines/windows/jeeves) *(PsExec)*
 - **`SeDebugPrivilege` → SYSTEM (Token Theft / Migration)**: [Pov](machines/windows/pov) *(Mimikatz + Meterpreter migration into `vmtoolsd.exe`)*
 - **`SeTcbPrivilege` Abuse (`TcbElevation`)**: [Media](machines/windows/media) *(LOCAL SERVICE token forgery → local Administrators)*
@@ -125,6 +128,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Chat Intelligence & Credential Leaks**: [Shoppy](machines/linux/shoppy) *(Disclosing SSH credentials in Mattermost)*
 - **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy), [Jeeves](machines/windows/jeeves)
 - **Password Safe Cracking**: [Administrator](machines/windows/administrator)
+- **NFS Share Credential Leak**: [VulnCicada](machines/windows/vulncicada) *(world-readable `/profiles` export + sticky-note password in `marketing.png`)*
 - **Alternate Data Stream (ADS) Extraction**: [Jeeves](machines/windows/jeeves) *(`dir /R` + `Get-Content -Stream`)*
 - **LSASS Memory Dump Extraction**: [Blackfield](machines/windows/blackfield) *(pypykatz on `lsass.DMP`)*
 - **GPG / Passpie Key Recovery**: [MetaTwo](machines/linux/metatwo)
