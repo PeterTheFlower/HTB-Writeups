@@ -12,13 +12,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **16** | **6** | **10** | **7** | **9** | **1** |
+| **17** | **6** | **11** | **7** | **10** | **1** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (6)
-- [🪟 Windows Machines](#-windows) (10)
+- [🪟 Windows Machines](#-windows) (11)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -48,12 +48,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (10)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (11)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
 | :--- | :---: | :--- | :--- | :---: |
 | **[Driver](machines/windows/driver)** | `Easy` 🟢 | Web Default Creds ➔ Forced NTLM Coercion (SCF File Drop) ➔ Hashcat NetNTLMv2 Cracking ➔ LPE via Ricoh Driver Vulnerability | Responder, WinRM, CVE-2019-19363 | [📄 Read](machines/windows/driver) |
+| **[Authority](machines/windows/authority)** | `Medium` 🟡 | Guest SMB `Development` Share ➔ Ansible Vault Cracking (`ansible2john`) ➔ PWM Config Editor LDAP URI Hijack ➔ Cleartext `svc_ldap` Bind Capture ➔ BloodHound WinRM ➔ ADCS ESC1 (`CorpVPN`) + Machine Account Quota ➔ Certipy LDAPS Shell ➔ Administrator Password Reset | Active Directory, Ansible Vault, PWM, Certipy, ESC1, BloodHound, Impacket | [📄 Read](machines/windows/authority) |
 | **[Puppy](machines/windows/puppy)** | `Medium` 🟡 | AD ACL Abuse (`GenericWrite`/`GenericAll`) ➔ KeePass Database Memory/File Cracking ➔ Targeted Kerberoasting ➔ DPAPI Decryption | BloodHound, bloodyAD, KeePassXC, DPAPI | [📄 Read](machines/windows/puppy) |
 | **[Administrator](machines/windows/administrator)** | `Medium` 🟡 | Active Directory Chained `ForceChangePassword` ➔ FTP Cleartext Cred Leak ➔ Password Safe Cracking ➔ Targeted Kerberoasting ➔ DCSync | BloodHound, Password Safe, DCSync, Impacket | [📄 Read](machines/windows/administrator) |
 | **[Blackfield](machines/windows/blackfield)** | `Hard` 🔴 | Guest SMB Session ➔ RID Brute ➔ AS-REP Roasting ➔ `ForceChangePassword` ➔ Forensic Share LSASS Dump ➔ `SeBackupPrivilege` ➔ NTDS.dit via `wbadmin` ➔ Pass-the-Hash | BloodHound, pypykatz, Impacket secretsdump, wbadmin | [📄 Read](machines/windows/blackfield/blackfield-writeup.md) |
@@ -84,6 +85,7 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy), [Pov](machines/windows/pov) *(`PSCredential` `Import-Clixml` in-context)*, [Voleur](machines/windows/voleur) *(offline masterkey/credential decryption of a restored user's profile)*
 - **Shadow Credentials**: [Fluffy](machines/windows/fluffy) *(`msDS-KeyCredentialLink` abuse)*
 - **ADCS Abuse (ESC16)**: [Fluffy](machines/windows/fluffy) *(UPN spoofing + missing security extension)*
+- **ADCS Abuse (ESC1)**: [Authority](machines/windows/authority) *(`CorpVPN` enrollee-supplied subject + `ms-DS-MachineAccountQuota` + Certipy LDAPS password reset)*
 - **ADCS Abuse (ESC8 + Kerberos Relay)**: [VulnCicada](machines/windows/vulncicada) *(web enrollment over HTTP, CTI DNS record, NTLM-disabled Kerberos relay, PetitPotam coercion)*
 - **DCSync via DC Machine Account**: [VulnCicada](machines/windows/vulncicada) *(PKINIT → `DC-JPQ225$` TGT/NT hash → DRSUAPI)*
 - **Pass-the-Hash**: [Fluffy](machines/windows/fluffy), [Jeeves](machines/windows/jeeves) *(PsExec)*, [Voleur](machines/windows/voleur) *(Administrator NT hash from offline NTDS → WinRM)*
@@ -129,6 +131,8 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Chat Intelligence & Credential Leaks**: [Shoppy](machines/linux/shoppy) *(Disclosing SSH credentials in Mattermost)*
 - **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy), [Jeeves](machines/windows/jeeves)
 - **Password Safe Cracking**: [Administrator](machines/windows/administrator)
+- **Ansible Vault Cracking**: [Authority](machines/windows/authority) *(`ansible2john` + John on weak vault password, decrypts `svc_pwm`)*
+- **Service Credential Capture (outbound LDAP bind)**: [Authority](machines/windows/authority) *(PWM `ldap_uri` repointed to attacker → cleartext `svc_ldap` bind)*
 - **Office Document Password Cracking**: [Voleur](machines/windows/voleur) *(`office2john` + John on `Access_Review.xlsx`)*
 - **NFS Share Credential Leak**: [VulnCicada](machines/windows/vulncicada) *(world-readable `/profiles` export + sticky-note password in `marketing.png`)*
 - **Alternate Data Stream (ADS) Extraction**: [Jeeves](machines/windows/jeeves) *(`dir /R` + `Get-Content -Stream`)*
