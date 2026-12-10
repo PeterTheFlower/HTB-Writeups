@@ -12,13 +12,13 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 
 | Total Machines | 🐧 Linux | 🪟 Windows | 🟢 Easy | 🟡 Medium | 🔴 Hard |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **17** | **6** | **11** | **7** | **10** | **1** |
+| **18** | **6** | **12** | **7** | **10** | **2** |
 
 </div>
 
 ### ⚡ Quick Navigation
 - [🐧 Linux Machines](#-linux) (6)
-- [🪟 Windows Machines](#-windows) (11)
+- [🪟 Windows Machines](#-windows) (12)
 - [🏷️ Categorized Attack Index](#️-categorized-attack-index)
 - [🎯 Report Standards](#-report-standards)
 
@@ -48,7 +48,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 ### 🪟 Windows
 
 <details open>
-<summary><b>Click to expand / collapse Windows machines (11)</b></summary>
+<summary><b>Click to expand / collapse Windows machines (12)</b></summary>
 <br>
 
 | Machine | Difficulty | Attack Vector Summary | Key Tech / CVEs | Report |
@@ -64,6 +64,7 @@ My HTB Profile: https://profile.hackthebox.com/profile/019d3e23-5336-7394-b160-c
 | **[Media](machines/windows/media)** | `Medium` 🟡 | Malicious `.m3u` Playlist ➔ Windows Media Player NetNTLMv2 Coercion ➔ Responder + Hashcat ➔ SSH Foothold ➔ Predictable MD5 Upload Folder ➔ `mklink /J` Junction into Apache Webroot ➔ PHP Webshell as LOCAL SERVICE ➔ `SeTcbPrivilege` Abuse (TcbElevation) ➔ Local Admin | XAMPP, Windows Media Player, Responder, Hashcat, Junction, PHP Webshell, SeTcbPrivilege, TcbElevation | [📄 Read](machines/windows/media) |
 | **[VulnCicada](machines/windows/vulncicada)** | `Medium` 🟡 | NFS `/profiles` Export ➔ Sticky-Note Credential Leak ➔ Kerberos-only Auth (NTLM Disabled) ➔ BloodHound ➔ ADCS ESC8 (Web Enrollment over HTTP) ➔ CTI DNS Record + Kerberos Relay ➔ PetitPotam Coercion (`coerce_plus`) ➔ Certipy PKINIT ➔ DCSync | NFS, Kerberos, Certipy, ESC8, Kerberos Relay, bloodyAD, PetitPotam, DCSync | [📄 Read](machines/windows/vulncicada) |
 | **[Voleur](machines/windows/voleur)** | `Medium` 🟡 | Kerberos-only Auth (NTLM Disabled) ➔ SMB `IT` Share ➔ `Access_Review.xlsx` Cracking (`office2john`) ➔ Service-Account Passwords ➔ BloodHound ➔ Targeted Kerberoasting (`WriteSPN` on `svc_winrm`) ➔ WinRM ➔ Restore Deleted `todd.wolfe` + `ACCOUNTDISABLE` Removal ➔ DPAPI Offline Decryption ➔ `jeremy.combs` ➔ `id_rsa` ➔ WSL SSH (`svc_backup`) ➔ NTDS.dit + SYSTEM/SECURITY ➔ `secretsdump` ➔ Pass-the-Hash Administrator | Kerberos, BloodHound, targetedKerberoast, Hashcat, bloodyAD, DPAPI, WSL, secretsdump | [📄 Read](machines/windows/voleur) |
+| **[ReDelegate](machines/windows/redelegate)** | `Medium` 🔴 | Anonymous FTP (`Shared.kdbx`) ➔ KeePass Cracking (`Fall2024!`) ➔ SQL Guest Local Login ➔ RID Brute via MSSQL ➔ Password Spray (`Fall2024!`, no lockout) ➔ `Marie.Curie` ➔ BloodHound ACLs ➔ `ForceChangePassword` ➔ `Helen.Frost` WinRM ➔ `GenericAll` over `FS01$` ➔ Constrained Delegation (S4U2Self/S4U2Proxy) ➔ Impersonate `Ryan.Cooper` ➔ DCSync ➔ Pass-the-Hash Administrator | Active Directory, KeePass, NetExec, BloodHound, bloodyAD, Constrained Delegation, secretsdump, DCSync | [📄 Read](machines/windows/redelegate) |
 
 </details>
 
@@ -76,11 +77,12 @@ Quickly locate writeups by specific offensive techniques and attack families:
 <details>
 <summary><b>Active Directory & Windows Exploitation</b></summary>
 
-- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield), [Fluffy](machines/windows/fluffy) *(`GenericAll` group nesting)*, [Voleur](machines/windows/voleur) *(`WriteSPN` / `GenericWrite` / `restore_users`)*
+- **Active Directory ACL Abuse**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Blackfield](machines/windows/blackfield), [Fluffy](machines/windows/fluffy) *(`GenericAll` group nesting)*, [Voleur](machines/windows/voleur) *(`WriteSPN` / `GenericWrite` / `restore_users`)*, [ReDelegate](machines/windows/redelegate) *(`Helpdesk ForceChangePassword` + `IT GenericAll` over `FS01$`)*
 - **Kerberoasting (Targeted)**: [Puppy](machines/windows/puppy), [Administrator](machines/windows/administrator), [Voleur](machines/windows/voleur) *(`WriteSPN` on `svc_winrm` → manufactured SPN)*
 - **AS-REP Roasting**: [Blackfield](machines/windows/blackfield) *(no pre-auth on `support`)*
 - **NTLM Relay / Forced Authentication**: [Driver](machines/windows/driver), [Fluffy](machines/windows/fluffy) *(CVE-2025-24071 `.library-ms` coercion)*, [Media](machines/windows/media) *(`.m3u` Windows Media Player SMB coercion)*
-- **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator)
+- **DCSync & Domain Compromise**: [Administrator](machines/windows/administrator), [ReDelegate](machines/windows/redelegate) *(second Domain Admin impersonated via delegation → `secretsdump -just-dc`)*
+- **Kerberos Constrained Delegation (S4U2Self/S4U2Proxy)**: [ReDelegate](machines/windows/redelegate) *(`GenericAll` → `TRUSTED_TO_AUTH_FOR_DELEGATION` + `msDS-AllowedToDelegateTo` → impersonate a Domain Admin)*
 - **NTDS.dit Extraction (`SeBackupPrivilege`)**: [Blackfield](machines/windows/blackfield) *(wbadmin + offline secretsdump)*, [Voleur](machines/windows/voleur) *(WSL `/mnt/c` read of an AD backup: `ntds.dit` + SYSTEM/SECURITY)*
 - **DPAPI Credential Extraction**: [Puppy](machines/windows/puppy), [Pov](machines/windows/pov) *(`PSCredential` `Import-Clixml` in-context)*, [Voleur](machines/windows/voleur) *(offline masterkey/credential decryption of a restored user's profile)*
 - **Shadow Credentials**: [Fluffy](machines/windows/fluffy) *(`msDS-KeyCredentialLink` abuse)*
@@ -129,7 +131,8 @@ Quickly locate writeups by specific offensive techniques and attack families:
 - **Database & Application Vault Extraction**: [Agile](machines/linux/agile) *(MySQL `superpass` database & Chrome session vault dumping)*
 - **MD5 Hash Cracking**: [Shoppy](machines/linux/shoppy) *(Hashcat mode 0 on MongoDB exfiltrated user hash)*
 - **Chat Intelligence & Credential Leaks**: [Shoppy](machines/linux/shoppy) *(Disclosing SSH credentials in Mattermost)*
-- **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy), [Jeeves](machines/windows/jeeves)
+- **KeePass Master Password Recovery**: [Puppy](machines/windows/puppy), [Jeeves](machines/windows/jeeves), [ReDelegate](machines/windows/redelegate) *(anonymous FTP `Shared.kdbx` + targeted `SeasonYear!` wordlist → `Fall2024!`)*
+- **Password Spraying (no lockout)**: [ReDelegate](machines/windows/redelegate) *(seasonal `Fall2024!` against RID-enumerated users via MSSQL)*
 - **Password Safe Cracking**: [Administrator](machines/windows/administrator)
 - **Ansible Vault Cracking**: [Authority](machines/windows/authority) *(`ansible2john` + John on weak vault password, decrypts `svc_pwm`)*
 - **Service Credential Capture (outbound LDAP bind)**: [Authority](machines/windows/authority) *(PWM `ldap_uri` repointed to attacker → cleartext `svc_ldap` bind)*
